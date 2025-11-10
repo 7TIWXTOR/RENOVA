@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ORDER TRACKING CODE</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #codeDisplay {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #copyBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #copyBtn:hover {
+      background-color: #45a049;
+    }
+    #bookmarkBtn {
+      background-color: #2196F3;
+      color: white;
+    }
+    #bookmarkBtn:hover {
+      background-color: #1976D2;
+    }
+    #whatsappBtn {
+      background-color: #25D366;
+      color: white;
+    }
+    #whatsappBtn:hover {
+      background-color: #1DA851;
+    }
+  </style>
+</head>
+<body>
+  <h2>Your Order Code:</h2>
+  <div id="codeDisplay"></div>
+  <button id="copyBtn">Copy to Clipboard</button>
+  <button id="bookmarkBtn">Save Code</button>
+  <button id="whatsappBtn">Track Order via WhatsApp</button>
+
+  <script>
+    function generateNineDigitCode() {
+      return Math.floor(100000000 + Math.random() * 900000000).toString();
+    }
+
+    let code;
+
+    // Check if bookmarked code exists
+    if (localStorage.getItem("bookmarkedCode")) {
+      code = localStorage.getItem("bookmarkedCode");
+    } else {
+      // Check if session code exists
+      code = sessionStorage.getItem("sessionCode");
+      if (!code) {
+        code = generateNineDigitCode();
+        sessionStorage.setItem("sessionCode", code);
+      }
+    }
+
+    document.getElementById("codeDisplay").textContent = code;
+
+    document.getElementById("copyBtn").addEventListener("click", function() {
+      navigator.clipboard.writeText(code).then(() => {
+        alert("Code copied to clipboard!");
+      }).catch(err => {
+        alert("Failed to copy: " + err);
+      });
+    });
+
+    document.getElementById("bookmarkBtn").addEventListener("click", function() {
+      localStorage.setItem("bookmarkedCode", code);
+      alert("Your Order code saved");
+    });
+
+    document.getElementById("whatsappBtn").addEventListener("click", function() {
+      window.location.href = "https://api.whatsapp.com/send?phone=917416491488&text=%F0%9D%93%9F%F0%9D%93%90%F0%9D%93%A2%F0%9D%93%A3%F0%9D%93%94%20%F0%9D%93%A8%F0%9D%93%9E%F0%9D%93%A4%F0%9D%93%A1%20%F0%9D%93%9E%F0%9D%93%A1%F0%9D%93%93%F0%9D%93%94%F0%9D%93%A1%20%F0%9D%93%A3%F0%9D%93%A1%F0%9D%93%90%F0%9D%93%9A%F0%9D%93%98%F0%9D%93%9D%F0%9D%93%96%20%F0%9D%93%9D%F0%9D%93%A4%F0%9D%93%9C%F0%9D%93%91%F0%9D%93%94%F0%9D%93%A1%20%F0%9D%93%97%F0%9D%93%94%F0%9D%93%A1%F0%9D%93%94%20---%20";
+    });
+  </script>
+</body>
+</html>

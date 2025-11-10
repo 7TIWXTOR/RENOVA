@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RECYCLED PAPER</title>
+  <style>
+    body {
+      transition: background 0.3s, color 0.3s;
+      background: white;
+      color: black;
+      font-family: sans-serif;
+      padding: 50px;
+    }
+
+    body.dark-mode {
+      background: #121212;
+      color: #f5f5f5;
+    }
+
+    .toggle-btn {
+      font-size: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .icon {
+      transition: transform 0.3s ease;
+    }
+
+    .dark-mode .icon {
+      transform: rotate(180deg);
+    }
+
+
+    h1 {
+        color:rgb(0, 255, 0);
+        font-family:monospace
+    }
+
+    .dropdown{
+    display: inline-block;
+}
+.dropdown button{
+    background-color: hsl(0, 0%, 80%);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+.dropdown a{
+    display: block;
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+.dropdown .content{
+    display: none;
+    position: absolute;
+    background-color: hsl(0, 0%, 95%);
+    min-width: 100px;
+    box-shadow: 2px 2px 5px hsla(0, 0%, 0%, 0.8);
+}
+.dropdown:hover .content{
+    display: block;
+}
+.dropdown:hover button{
+    background-color: hsl(0, 0%, 70%);
+}
+.dropdown a:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+
+label {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  select, input[type="number"] {
+    padding: 5px;
+    font-size: 14px;
+  }
+
+  #buy-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  #buy-button:hover {
+    background-color: #218838;
+  }
+
+  .popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup-content {
+    background-color: #fff;
+    padding: 25px 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    font-size: 18px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .popup-message {
+    color: black;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .popup-content button {
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .popup-content button:hover {
+    background-color: #0056b3;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  </style>
+  <link rel="stylesheet" href="navi.css">
+</head>
+<body>
+   
+  <div class="navbar">
+    <div class="logo">RENOVA</div>
+    <div>
+      <a href="homepage.html">Home</a>
+      <a href="Buypage.html">Product-section</a>
+      <a href="Your order.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  
+  <button class="toggle-btn" onclick="toggleDarkMode()">
+    <span class="icon" id="modeIcon">🌞</span>
+  </button>
+  <script>
+    window.onload = () => {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    };
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    }
+  </script>
+
+
+
+
+  <p><img src="A3.png" height="500px" width="400px"><br><br><br>
+
+
+
+    <label for="a0-quantity">Select Quantity of A3 Papers:</label>
+<select id="a0-quantity" name="a0-quantity" onchange="toggleCustomInput()">
+  <option value="10">10 sheets - 12 /- Rupees</option>
+  <option value="25">25 sheets - 30 /- Rupees</option>
+  <option value="50">50 sheets - 60 /- Rupees</option>
+  <option value="100">100 sheets - 120 /- Rupees</option>
+  <option value="custom">Custom</option>
+</select>
+<div id="custom-quantity-container" style="display:none; margin-top:10px;">
+  <label for="custom-quantity">Enter custom quantity:</label>
+  <input type="number" id="custom-quantity" name="custom-quantity" min="1" placeholder="e.g. 420" oninput="updateCustomQuantity()">
+</div>
+<script>
+  function toggleCustomInput() {
+    const selected = document.getElementById("a0-quantity").value;
+    const customContainer = document.getElementById("custom-quantity-container");
+    customContainer.style.display = selected === "custom" ? "block" : "none";
+    if (selected !== "custom") {
+      console.log(`Selected quantity: ${selected} A0 papers`);
+    }
+  }
+
+  function updateCustomQuantity() {
+    const customQty = document.getElementById("custom-quantity").value;
+    console.log(`Custom quantity entered: ${customQty} A0 papers`);
+  }
+</script><br><br><br>
+
+
+<!-- First Popup -->
+<div id="popup1" class="popup" style="display: none;">
+  <div class="popup-content">
+    <p>RENOVA ASK YOU TO CONFIRM YOUR ORDER</p>
+    <button onclick="showSuccess()">Confirm</button>
+  </div>
+</div>
+
+<!-- Second Popup -->
+<div id="popup2" class="popup" style="display: none;">
+  <div class="popup-content">
+    <p>✅ Order successfully placed To Your location!</p>
+        <button onclick="backHomepg()">Back to HOMEPAGE</button>
+  </div>
+</div>
+
+<script>
+  function showHehe() {
+    document.getElementById("popup1").style.display = "flex";
+  }
+
+  function showSuccess() {
+    document.getElementById("popup2").style.display = "flex";
+    
+    window.open("test.html", "_blank");
+  }
+
+  function backHomepg() {
+    document.getElementById("popup2").style.display = "flex";
+
+    window.open("homepage.html", "_self");
+  }
+  </script>
+  <link rel="stylesheet" href="buy.css">
+
+
+
+
+
+    </p>
+</body>
+</html>

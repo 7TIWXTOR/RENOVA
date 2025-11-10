@@ -1,0 +1,121 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RECYCLED PAPER</title>
+  <style>
+    body {
+      transition: background 0.3s, color 0.3s;
+      background: white;
+      color: black;
+      font-family: sans-serif;
+      padding: 50px;
+    }
+
+    body.dark-mode {
+      background: #121212;
+      color: #f5f5f5;
+    }
+
+    .toggle-btn {
+      font-size: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .icon {
+      transition: transform 0.3s ease;
+    }
+
+    .dark-mode .icon {
+      transform: rotate(180deg);
+    }
+
+
+    h1 {
+        color:rgb(0, 255, 0);
+        font-family:monospace
+    }
+
+    .dropdown{
+    display: inline-block;
+}
+.dropdown button{
+    background-color: hsl(0, 0%, 80%);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+.dropdown a{
+    display: block;
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+.dropdown .content{
+    display: none;
+    position: absolute;
+    background-color: hsl(0, 0%, 95%);
+    min-width: 100px;
+    box-shadow: 2px 2px 5px hsla(0, 0%, 0%, 0.8);
+}
+.dropdown:hover .content{
+    display: block;
+}
+.dropdown:hover button{
+    background-color: hsl(0, 0%, 70%);
+}
+.dropdown a:hover{
+    background-color: hsl(0, 0%, 90%);
+}
+  </style>
+  <link rel="stylesheet" href="navi.css">
+</head>
+<body>
+   
+  <div class="navbar">
+    <div class="logo">RENOVA</div>
+    <div>
+      <a href="homepage.html">Home</a>
+      <a href="Buypage.html">Product-section</a>
+      <a href="Your order.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div><br><br><br>
+
+  
+  <button class="toggle-btn" onclick="toggleDarkMode()">
+    <span class="icon" id="modeIcon">🌞</span>
+  </button>
+  <script>
+    window.onload = () => {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    };
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    }
+  </script>
+  <img src="BOOK.png" height="500px" width="400px"><br><br><br>
+  Select Size Of book
+  <div class="dropdown">
+        <button>SIZE</button>
+        <div class="content">
+            <a href="A3 books.html">A3</a>
+            <a href="A4 books.html">A4</a>
+        </div>
+    </div>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

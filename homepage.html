@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RENOVA HOMEPAGE</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      transition: background 0.3s, color 0.3s;
+      background: white;
+      color: black;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    body.dark-mode {
+      background: #121212;
+      color: #f5f5f5;
+    }
+
+    .toggle-btn {
+      font-size: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .icon {
+      transition: transform 0.3s ease;
+    }
+
+    .dark-mode .icon {
+      transform: rotate(180deg);
+    }
+
+
+    h1 {
+        color:rgb(0, 255, 0);
+        font-family:monospace
+    }
+
+    .buy-button {
+  display: inline-block;
+  width: 500px;
+  height: 100;
+  line-height: 100px;
+  text-align: center;
+  background: linear-gradient(135deg, #09ff00, #00ff15);
+  color: white;
+  font-weight: bold;
+  font-family: 'Segoe UI', sans-serif;
+  text-decoration: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buy-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+ .logo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, 100px);
+      opacity: 0;
+      animation: popUp 1s ease-out forwards;
+      z-index: 10;
+    }
+
+    .logo img {
+      width: 250px;
+      height: 300px;
+    }
+
+    .content {
+      position: relative; 
+      margin-top: 50px;
+      opacity: 0;
+      transform: translateX(-100vw);
+      animation: slideIn 1s ease-out forwards;
+      animation-delay: 1.2s;
+
+    }
+
+    @keyframes popUp {
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+
+
+
+  </style>
+</head>
+<body>
+  <button class="toggle-btn" onclick="toggleDarkMode()">
+    <span class="icon" id="modeIcon">🌞</span>
+  </button>
+  <script>
+    window.onload = () => {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    };
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    }
+  </script>
+  <div class="logo">
+    <img src="RENOVA.png" alt="Logo" />
+  </div>
+
+  <div class="content">
+
+  
+  <h1>🌍 Welcome to the Future of Recycling</h1>
+<h2>♻️ RENOVA: Where Waste Becomes Worth</h2>
+<h3>We don’t just recycle—we reinvent.</h3>
+<br>
+<br>
+<br>
+
+<h1>🔥 Why RENOVA?</h1>
+- ♻️ 100% Recycled & Upcycled Materials<br>
+- 🌱 Zero-Waste Packaging<br>
+- 🎯 Every Purchase Supports Local Eco-Makers<br>
+
+<h1>✨ Featured Collections:</h1>
+- 📃 Recycled Paper<br>
+- 📗 Recycled Book<br>
+- 📦 Mystery Eco Packs (Surprise Sustainable Finds!)<br>
+<br><br><br>
+
+
+<a href="Buypage.html" target="_self" class="buy-button">BUY PRODUCTS</a>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+</body>
+</html>

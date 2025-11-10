@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crumpled Paper Cart</title>
+  <style>
+    body {
+      transition: background 0.3s, color 0.3s;
+      background: white;
+      color: black;
+      font-family: sans-serif;
+      padding: 50px;
+    }
+
+    body.dark-mode {
+      background: #121212;
+      color: #f5f5f5;
+    }
+
+    .toggle-btn {
+      font-size: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .icon {
+      transition: transform 0.3s ease;
+    }
+
+    .dark-mode .icon {
+      transform: rotate(180deg);
+    }
+
+
+    h1 {
+        color:rgb(0, 255, 0);
+        font-family:monospace
+    }
+  </style>
+</head>
+    <link rel="stylesheet" href="navi.css">
+<body>
+
+    <div class="navbar">
+    <div class="logo">RENOVA</div>
+    <div>
+      <a href="homepage.html">Home</a>
+      <a href="Buypage.html">Product-section</a>
+      <a href="Your order.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleDarkMode()">
+    <span class="icon" id="modeIcon">🌞</span>
+  </button>
+  <script>
+    window.onload = () => {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    };
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      document.getElementById('modeIcon').textContent = isDark ? '🌜' : '🌞';
+    }
+  </script>
+  <h1>ORDER TRACKING:</h1><h2>Steps :-</h2><br>1.Copy your order number<br>2.contact - +91 74164 91488 Via WhatsApp<br>3.paste your order number and click enter<br><br><br>They will reply you within 24Hrs <br><br><br><br><br> <h2>{or} </h2><br><br><br><br><br> Click <a href="https://api.whatsapp.com/send?phone=917416491488&text=%F0%9D%93%9F%F0%9D%93%90%F0%9D%93%A2%F0%9D%93%A3%F0%9D%93%94%20%F0%9D%93%A8%F0%9D%93%9E%F0%9D%93%A4%F0%9D%93%A1%20%F0%9D%93%9E%F0%9D%93%A1%F0%9D%93%93%F0%9D%93%94%F0%9D%93%A1%20%F0%9D%93%A3%F0%9D%93%A1%F0%9D%93%90%F0%9D%93%9A%F0%9D%93%98%F0%9D%93%9D%F0%9D%93%96%20%F0%9D%93%9D%F0%9D%93%A4%F0%9D%93%9C%F0%9D%93%91%F0%9D%93%94%F0%9D%93%A1%20%F0%9D%93%97%F0%9D%93%94%F0%9D%93%A1%F0%9D%93%94%20---%20" target="_blank">here</a> for Auto redirect to WhatsApp
+</body>
+</html>
